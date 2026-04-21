@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Aliyah Magayon</title>
+<link rel="stylesheet" href="style.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: rgb(252, 101, 255);
+    --bg-color: rgb(172, 0, 80);
+    --bg-envelope-color: #e788f6;
+    --envelope-tab: #ff57fc;
+    --envelope-cover: #ff2cfb;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --txt-color: #444;
+    --heart-color: rgb(252, 8, 231);
+  }
+  body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+  }
+  p {
+    font-size: 1.3em;
+  }
+  
+  .container {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+  }
+  .container > .envelope-wrapper {
+    background: var(--bg-envelope-color);
+    box-shadow: 0 0 40px var(--shadow-color);
+  }
+  .container .envelope-wrapper .envelope {
+    position: relative;
+    width: 300px;
+    height: 230px;
+  }
+  .envelope-wrapper > .envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    border-top: 130px solid var(--envelope-tab);
+    border-right: 150px solid transparent;
+    border-left: 150px solid transparent;
+    transform-origin: top;
+    transition: all 0.5s ease-in-out 0.7s;
+  }
+  .container .envelope-wrapper .envelope::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    border-top: 130px solid transparent;
+    border-right: 150px solid var(--envelope-cover);
+    border-bottom: 100px solid var(--envelope-cover);
+    border-left: 150px solid var(--envelope-cover);
+  }
+  .text{
+    font-style: italic;
+  }
+  .envelope > .letter {
+    position: absolute;
+    right: 20%;
+    bottom: 0;
+    width: 54%;
+    height: 80%;
+    background: var(--primary);
+    text-align: center;
+    transition: all  1s ease-in-out;
+    box-shadow: 0 0 5px var(--shadow-color);
+    padding: 20px 10px;
+    transition: all 1s ease-in-out;
+  }
+  
+  .flap .envelope > .letter {
+    bottom: 20%;
+    
+    transform: translateY(-50%) scale(1.2);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  .container .envelope-wrapper .envelope .letter .text {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--txt-color);
+    text-align: left;
+    font-size: 10px;
+  }
+  .heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    background: var(--heart-color);
+    z-index: 4;
+    transform: translate(-50%, -20%) rotate(-45deg);
+    transition: transform 0.5s ease-in-out 1s;
+    box-shadow: 0 1px 6px var(--shadow-color);
+    cursor: pointer;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: var(--heart-color);
+    border-radius: 50%; 
+  }
+  .heart::before {
+    top: -7.5px;
+  }
+  .heart::after {
+    right: -7.5px;
+  }
+  .flap .envelope::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+  }
+  .flap .envelope .letter {
+    bottom: 155px;
+    transform: scale(1.5);
+    transition-delay: 1s;
+  }
+  .flap .heart {
+    transform: rotate(45deg);
+    transition-delay: 0.4s;
+  }
+
+  .confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    overflow: hidden;
+    z-index: 9999;
+  }
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0.9;
+    background-color: var(--heart-color);
+    will-change: transform, opacity;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="envelope-wrapper">
+        <div class="envelope">
+            <div class="letter">
+                <div class="text">
+                    <strong><b>Dear Pretty Ali</b></strong>
+                    <p>Happy Happy Birthday, wish ko for you is to live longer hanggat gusto mo, and sana makinig sa mga kuya mo. yun lang enjoy your day!</p>
+                </div>
+            </div>
+        </div>
+        <div class="heart"></div>
+    </div>
+</div>
+
+<div class="confetti-container"></div>
+
+<script>
+const envelope = document.querySelector(".envelope-wrapper");
+const heart = document.querySelector(".heart");
+
+let confettiIntervalId = null;
+
+heart.addEventListener("click", () => {
+  envelope.classList.toggle("flap");
+  if (confettiIntervalId) {
+    stopContinuousConfetti();
+  } else {
+    startContinuousConfetti();
+  }
+  createConfettiBurst();
+});
+
+function createConfetti() {
+  const confetti = document.createElement('div');
+  confetti.classList.add('confetti');
+  const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ff85a2', '#fbb1bd', '#f7d9e0'];
+  confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+  confetti.style.left = Math.random() * 100 + '%';
+  confetti.style.top = '-10px';
+  const size = Math.random() * 4 + 4;
+  confetti.style.width = size + 'px';
+  confetti.style.height = size + 'px';
+  confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+  document.querySelector('.confetti-container').appendChild(confetti);
+
+  const fallDuration = Math.random() * 3 + 2;
+  confetti.animate([
+    { transform: `translateY(0) rotate(${Math.random() * 360}deg)`, opacity: 1 },
+    { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+  ], {
+    duration: fallDuration * 1000,
+    easing: 'linear'
+  }).onfinish = () => {
+    confetti.remove();
+  };
+}
+
+function createConfettiBurst() {
+  const numberOfConfetti = 30;
+  const container = document.querySelector('.confetti-container');
+
+  for (let i = 0; i < numberOfConfetti; i++) {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+
+    const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ff85a2', '#fbb1bd', '#f7d9e0'];
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = '50%'; 
+    confetti.style.top = '50%';
+
+    const size = Math.random() * 4 + 4;
+    confetti.style.width = size + 'px';
+    confetti.style.height = size + 'px';
+
+    const angle = Math.random() * 2 * Math.PI;
+    const speed = Math.random() * 200 + 100; 
+
+    const deltaX = Math.cos(angle) * speed;
+    const deltaY = Math.sin(angle) * speed;
+
+    confetti.animate([
+      {
+        transform: `translate(0, 0) rotate(${Math.random() * 360}deg)`,
+        opacity: 1
+      },
+      {
+        transform: `translate(${deltaX}px, ${deltaY}px) rotate(${Math.random() * 360}deg)`,
+        opacity: 0
+      }
+    ], {
+      duration: 1000 + Math.random() * 500,
+      easing: 'ease-out'
+    }).onfinish = () => {
+      confetti.remove();
+    };
+
+    container.appendChild(confetti);
+  }
+}
+
+function startContinuousConfetti() {
+  if (confettiIntervalId) return;
+  confettiIntervalId = setInterval(() => {
+    createConfetti();
+  }, 200); 
+}
+
+function stopContinuousConfetti() {
+  clearInterval(confettiIntervalId);
+  confettiIntervalId = null;
+}
+</script>
+
+
+</body>
+</html>
